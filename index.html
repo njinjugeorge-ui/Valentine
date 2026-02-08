@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine.exe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #000, #1a000a);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.card {
+  background: #120008;
+  width: 90%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255,0,80,0.5);
+}
+
+.hidden { display: none; }
+
+h1 { color: #ff4d6d; }
+
+button {
+  padding: 14px 26px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #333;
+  color: white;
+  position: absolute;
+}
+
+.flowers {
+  width: 80%;
+  max-width: 250px;
+  margin: 20px auto;
+}
+
+input {
+  padding: 12px;
+  width: 80%;
+  border-radius: 20px;
+  border: none;
+  text-align: center;
+  font-size: 16px;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<div class="card">
+
+<!-- 1️⃣ PASSWORD -->
+<div id="screen1">
+  <h1>🔒 Enter Code</h1>
+  <p>(Only you know this)</p>
+  <input id="password" placeholder="Secret code">
+  <br><br>
+  <button class="yes" onclick="checkCode()">Unlock 💗</button>
+</div>
+
+<!-- 2️⃣ FLOWERS -->
+<div id="screen2" class="hidden">
+  <h1>🌸 For You</h1>
+  <img src="flowers.png" class="flowers">
+  <p>Tap to receive flowers</p>
+  <button class="yes" onclick="nextScreen(3)">Receive 💐</button>
+</div>
+
+<!-- 3️⃣ LETTER -->
+<div id="screen3" class="hidden">
+  <h1>💌 A Letter</h1>
+  <p>
+    <!-- EDIT THIS LETTER -->
+    Heyyy girlll🌹
+I don’t really know how to start this without sounding dramatic, so I’ll just be honest.
+Somewhere between random conversations, laughter, silence, and moments that didn’t even seem important at the time… you became important to me. Slowly. Naturally. Without warning.
+You’re the kind of person that makes ordinary days feel lighter. The kind that stays in my head even when I’m busy pretending I’m not thinking about you. And yeah, I tried to act cool about it… didn’t work 😅
+I love how you are — not some perfect version of you, but you. Your energy, your mind, your little ways, the way you exist without trying too hard. You don’t even realize how special you are, and that might be my favorite part.
+Being around you feels easy. Safe. Like I can be serious, playful, quiet, or completely weird — and it still makes sense. That’s rare.
+I don’t promise perfection. I don’t promise never being annoying (because let’s be real… I will be sometimes). But I promise honesty, effort, care, and choosing you even on days when love isn’t loud but still very real.
+This isn’t me trying to impress you. This is me letting you see my heart without filters.
+And if I’m being completely honest… I’d really like to keep choosing you.
+So yeah. This is me. Feeling things. Writing them down. Slightly nervous. Very sincere.BE SAFE.TAKE CARE OF URSELF.
+  </p>
+  <button class="yes" onclick="nextScreen(4)">Continue 💗</button>
+</div>
+
+<!-- 4️⃣ VALENTINE QUESTION -->
+<div id="screen4" class="hidden">
+  <h1>💘Question</h1>
+  <h1>MUKAMI🫶🏼</h1>
+  <p>WILL YOU BE MY VALENTINE¿?</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🥱</button>
+  </div>
+</div>
+
+<!-- 5️⃣ FINAL -->
+<div id="screen5" class="hidden">
+  <h1>❤️ I Knew It</h1>
+  <p>
+    <!-- EDIT FINAL MESSAGE -->
+    I knew you’d say yes.
+Not because this page forced you 😌
+But because something between us already feels right.
+I care about you deeply — more than words on a screen can explain, but I’m still trying anyway.
+I love you in the quiet moments.
+I love you in the laughter.
+I love you in the way you exist without even trying.
+You’re my favorite thought, my safe place, my SOFT SPOT
+And if loving you means choosing you every day —
+then yeah… I’ll do that gladly.
+Happy Valentine’s Day, my person ❤️
+(Now come here… you’re stuck with me. HEHEHEE🧙‍♂️🪄)
+  </p>
+</div>
+
+</div>
+
+<script>
+let noCount = 0;
+
+function checkCode() {
+  const code = document.getElementById("password").value;
+  if (code === "babyash") { // 🔑 CHANGE PASSWORD HERE
+    nextScreen(2);
+    document.getElementById("bgMusic").play();
+  } else {
+    alert("Wrong code 😌");
+  }
+}
+
+function nextScreen(n) {
+  document.querySelectorAll(".card > div").forEach(div => div.classList.add("hidden"));
+  document.getElementById("screen" + n).classList.remove("hidden");
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("touchstart", () => {
+  noCount++;
+
+  if (noCount === 1) alert("You can’t catch me 😜");
+  if (noCount === 2) alert("Are you sure?");
+  if (noCount === 3) {
+    alert("Please be my Valentine 💗");
+    noBtn.style.display = "none";
+    return;
+  }
+
+  const x = Math.random() * 180 - 90;
+  const y = Math.random() * 60 - 30;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+function sayYes() {
+  nextScreen(5);
+}
+</script>
+
+</body>
+</html>
